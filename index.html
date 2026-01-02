@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>विवाह निमंत्रण</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Mangal, Arial, sans-serif;
+    background:linear-gradient(#fff0f5,#ffe6ee);
+    overflow:hidden;
+}
+
+/* BOOK */
+.book{
+    width:100%;
+    height:100vh;
+    perspective:1500px;
+    position:relative;
+}
+
+/* PAGE */
+.page{
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0;
+    left:0;
+    background:linear-gradient(#fff,#ffeaf1);
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    text-align:center;
+    padding:45px 20px;
+}
+
+#page1{ z-index:2; }
+#page2{ transform:rotateY(180deg); z-index:1; }
+
+.book.flip #page1{
+    transform:rotateY(-180deg);
+    transition:transform 1.2s ease;
+}
+.book.flip #page2{
+    transform:rotateY(0deg);
+    transition:transform 1.2s ease;
+}
+
+h1{
+    color:#a0004d;
+    font-size:38px;
+}
+
+.subtitle{
+    font-size:22px;
+    color:#6b0033;
+    margin-top:10px;
+}
+
+.names{
+    font-size:34px;
+    font-weight:bold;
+    color:#7b0039;
+    margin-top:35px;
+}
+
+.quote{
+    font-size:20px;
+    color:#555;
+    margin-top:25px;
+    font-style:italic;
+    line-height:1.6;
+}
+
+/* BUTTON */
+button{
+    margin-top:40px;
+    padding:14px 38px;
+    font-size:20px;
+    border:none;
+    border-radius:40px;
+    background:#b30059;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,0.25);
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+button:hover{
+    transform:translateY(-8px) scale(1.05);
+    box-shadow:0 16px 30px rgba(0,0,0,0.35);
+}
+
+/* EVENT */
+.event{
+    background:white;
+    max-width:620px;
+    margin:18px auto;
+    padding:22px;
+    border-radius:18px;
+    font-size:22px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-30px;
+    font-size:24px;
+    animation:floatUp 6s linear infinite;
+    opacity:0.8;
+    pointer-events:none;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(0.8);opacity:0;}
+    10%{opacity:0.8;}
+    100%{transform:translateY(-110vh) scale(1.4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<script>
+for(let i=0;i<18;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDelay=Math.random()*5+"s";
+    h.style.fontSize=(18+Math.random()*22)+"px";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="book" id="book">
+
+    <!-- FIRST PAGE -->
+    <div class="page" id="page1">
+        <h1>🌸 विवाह निमंत्रण 🌸</h1>
+        <div class="subtitle">॥ श्री गणेशाय नमः ॥</div>
+
+        <div class="names">
+            रवि सिंह 💖 खुशबू सिंह
+        </div>
+
+        <p class="quote">
+            "दो दिलों का मिलन,<br>
+            प्रेम, विश्वास और संस्कारों से बंधा<br>
+            एक पवित्र वैवाहिक बंधन।"
+        </p>
+
+        <p class="quote">
+            हमें अत्यंत हर्ष हो रहा है कि<br>
+            हमारे शुभ विवाह के पावन अवसर पर<br>
+            आप सपरिवार पधारें और<br>
+            हमें अपना स्नेह व आशीर्वाद प्रदान करें।
+        </p>
+
+        <button onclick="flip()">➡️ आगे देखें</button>
+    </div>
+
+    <!-- SECOND PAGE -->
+    <div class="page" id="page2">
+        <h1>📿 विवाह कार्यक्रम 📿</h1>
+
+        <div class="event">
+            💐 <strong>शुभ तिलक समारोह</strong><br>
+            📅 25 अप्रैल 2026
+        </div>
+
+        <div class="event">
+            🌼 <strong>शुभ हल्दी समारोह</strong><br>
+            📅 27 अप्रैल 2026
+        </div>
+
+        <div class="event">
+            💍 <strong>शुभ विवाह समारोह</strong><br>
+            📅 28 अप्रैल 2026
+        </div>
+
+        <p class="quote">
+            🙏 आपकी गरिमामयी उपस्थिति<br>
+            हमारे इस मांगलिक अवसर को<br>
+            और भी शुभ व स्मरणीय बनाएगी। 🙏
+        </p>
+
+        <p class="quote">
+            🌸 सपरिवार पधारें 🌸<br>
+            ❤️ आपका स्वागत है ❤️
+        </p>
+    </div>
+
+</div>
+
+<script>
+function flip(){
+    document.getElementById("book").classList.add("flip");
+}
+</script>
+
+</body>
+</html>
